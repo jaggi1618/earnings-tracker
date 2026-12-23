@@ -12,9 +12,8 @@
       --bg: #070b14;
       --surface: rgba(14, 21, 37, 0.88);
       --surface-solid: #0d1526;
-      --surface-2: rgba(20, 30, 52, 0.72);
       --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(56, 189, 248, 0.32);
+      --border-strong: rgba(56, 189, 248, 0.36);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --subtle: #64748b;
@@ -45,7 +44,7 @@
     }
 
     .wrap {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       padding: 28px 18px 56px;
       display: flex;
@@ -150,8 +149,20 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
+    }
+
+    .hero-main {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .hero-label-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .hero-label {
@@ -161,29 +172,147 @@
       letter-spacing: 0.01em;
     }
 
-    .hero-amount {
-      margin-top: 6px;
+    .edit-hint {
       font-family: var(--mono);
-      font-size: clamp(2.25rem, 7vw, 3.25rem);
+      font-size: 10px;
+      color: rgba(34, 211, 238, 0.85);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 999px;
+      padding: 2px 7px;
+      letter-spacing: 0.02em;
+    }
+
+    .reset-calc-btn {
+      display: none;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .reset-calc-btn.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .reset-calc-btn:hover {
+      background: rgba(245, 158, 11, 0.25);
+    }
+
+    /* Inline editable hero amount */
+    .hero-amount-wrap {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+      max-width: 100%;
+      padding: 2px 10px 2px 6px;
+      margin-left: -6px;
+      border-radius: 12px;
+      border: 1px dashed rgba(148, 163, 184, 0.18);
+      background: rgba(7, 11, 20, 0.22);
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .hero-amount-wrap:hover {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(7, 11, 20, 0.45);
+    }
+
+    .hero-amount-wrap:focus-within {
+      border-style: solid;
+      border-color: var(--green);
+      background: rgba(7, 11, 20, 0.7);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    .hero-amount-wrap .symbol {
+      font-family: var(--mono);
+      font-size: clamp(2rem, 6.5vw, 2.9rem);
+      font-weight: 700;
+      color: var(--green-text);
+      user-select: none;
+    }
+
+    .hero-amount-input {
+      width: auto;
+      min-width: 120px;
+      max-width: 100%;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: clamp(2rem, 6.5vw, 2.9rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       color: #fff;
-      line-height: 1.05;
+      line-height: 1.08;
       font-variant-numeric: tabular-nums;
+      outline: none;
     }
 
-    .hero-amount .symbol {
-      color: var(--green-text);
-      margin-right: 2px;
-    }
-
-    .hero-sub {
-      margin-top: 8px;
+    /* Inline editable formula row */
+    .hero-formula {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       font-family: var(--mono);
       font-size: 13px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
+
+    .inline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      border-radius: 8px;
+      padding: 2px 7px;
+      transition: all 0.16s ease;
+    }
+
+    .inline-pill:hover {
+      border-color: var(--border-strong);
+      background: rgba(7, 11, 20, 0.8);
+    }
+
+    .inline-pill:focus-within {
+      border-style: solid;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.16);
+    }
+
+    .inline-num {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      text-align: center;
+    }
+
+    .inline-hours { width: 82px; color: var(--cyan); }
+    .inline-rate { width: 56px; color: var(--green-text); }
+    .inline-target { width: 44px; color: var(--cyan); font-size: 11.5px; }
 
     .hero-alt {
       display: inline-flex;
@@ -264,12 +393,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       font-size: 12px;
       margin-bottom: 8px;
     }
 
-    .goal-tag {
+    .goal-tag-wrap {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 600;
@@ -298,14 +432,19 @@
       border-radius: 999px;
       background: linear-gradient(90deg, var(--green), var(--cyan));
       box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
-      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bar-fill.hit {
+      background: linear-gradient(90deg, #10b981, #34d399, #22d3ee);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.65);
     }
 
     /* Mini KPI row */
     .mini-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
       margin-top: 14px;
     }
 
@@ -313,7 +452,7 @@
       background: rgba(7, 11, 20, 0.55);
       border: 1px solid rgba(148, 163, 184, 0.1);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 10px 11px;
     }
 
     .mini-stat .lbl {
@@ -327,11 +466,14 @@
     .mini-stat .val {
       margin-top: 3px;
       font-family: var(--mono);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text);
       font-variant-numeric: tabular-nums;
     }
+
+    .mini-stat .val.green { color: var(--green-text); }
+    .mini-stat .val.cyan { color: var(--cyan); }
 
     /* Settings drawer */
     .settings-panel {
@@ -340,9 +482,7 @@
       flex-direction: column;
     }
 
-    .settings-panel.open {
-      display: flex;
-    }
+    .settings-panel.open { display: flex; }
 
     .settings-grid {
       display: grid;
@@ -360,10 +500,7 @@
       margin-bottom: 6px;
     }
 
-    input[type="text"],
-    input[type="number"],
-    input[type="date"],
-    textarea {
+    .field-input {
       width: 100%;
       background: rgba(7, 11, 20, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -376,7 +513,7 @@
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    input:focus, textarea:focus {
+    .field-input:focus {
       border-color: var(--cyan);
       box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
     }
@@ -505,11 +642,7 @@
     }
 
     /* Logs table */
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      divide: 1px solid var(--border);
-    }
+    .log-list { display: flex; flex-direction: column; }
 
     .log-item {
       display: grid;
@@ -535,6 +668,8 @@
       color: var(--subtle);
     }
 
+    .log-meta.hit { color: var(--green-text); }
+
     .log-time {
       text-align: right;
       font-family: var(--mono);
@@ -555,7 +690,7 @@
       font-size: 14px;
       font-weight: 700;
       color: var(--green-text);
-      min-width: 92px;
+      min-width: 96px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -566,10 +701,7 @@
       color: var(--muted);
     }
 
-    .log-actions {
-      display: flex;
-      gap: 4px;
-    }
+    .log-actions { display: flex; gap: 4px; }
 
     .row-btn {
       background: transparent;
@@ -586,15 +718,8 @@
       transition: all 0.15s ease;
     }
 
-    .row-btn:hover {
-      background: rgba(148, 163, 184, 0.12);
-      color: var(--text);
-    }
-
-    .row-btn.del:hover {
-      background: rgba(244, 63, 94, 0.14);
-      color: #fda4af;
-    }
+    .row-btn:hover { background: rgba(148, 163, 184, 0.12); color: var(--text); }
+    .row-btn.del:hover { background: rgba(244, 63, 94, 0.14); color: #fda4af; }
 
     .empty {
       text-align: center;
@@ -653,17 +778,14 @@
       z-index: 50;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 600px) {
+    @media (max-width: 620px) {
       .hero-top { flex-direction: column; }
       .currency-toggle { flex-direction: row; width: 100%; }
       .entry-row { grid-template-columns: 1fr; }
       .settings-grid { grid-template-columns: 1fr; }
-      .mini-stats { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .mini-stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .log-item { grid-template-columns: 1fr auto; gap: 6px 10px; }
       .log-time { text-align: left; }
       .log-actions { grid-column: 2; justify-content: flex-end; }
@@ -692,15 +814,15 @@
       <div class="settings-grid">
         <div class="field">
           <label for="hourlyRateInput">Hourly Rate (USD)</label>
-          <input id="hourlyRateInput" type="number" step="0.25" min="1" value="45" />
+          <input class="field-input" id="hourlyRateInput" type="number" step="0.25" min="1" value="45" />
         </div>
         <div class="field">
           <label for="fxRateInput">USD → INR Rate</label>
-          <input id="fxRateInput" type="number" step="0.05" min="1" value="92.5" />
+          <input class="field-input" id="fxRateInput" type="number" step="0.05" min="1" value="92.5" />
         </div>
         <div class="field">
           <label for="targetHoursInput">Daily Target (Hours)</label>
-          <input id="targetHoursInput" type="number" step="0.25" min="0.25" max="24" value="3.5" />
+          <input class="field-input" id="targetHoursInput" type="number" step="0.25" min="0.25" max="24" value="3.5" />
         </div>
       </div>
       <div class="actions-row">
@@ -712,13 +834,40 @@
       </div>
     </div>
 
-    <!-- Main Hero Earnings Card -->
+    <!-- Main Hero Earnings Card (Directly Editable!) -->
     <section class="card hero">
       <div class="hero-top">
-        <div>
-          <div class="hero-label">Total estimated earnings</div>
-          <div class="hero-amount" id="heroAmount"><span class="symbol">$</span>504.39</div>
-          <div class="hero-sub" id="heroFormula">11.2086 hours × $45/hour</div>
+        <div class="hero-main">
+          <div class="hero-label-row">
+            <span class="hero-label">Total estimated earnings</span>
+            <span class="edit-hint">✎ Click any number to edit</span>
+            <button class="reset-calc-btn" id="resetOverrideBtn" type="button">↺ Reset to log total</button>
+          </div>
+
+          <div class="hero-amount-wrap" title="Type any amount to recalculate hours, INR/USD, and daily target">
+            <span class="symbol" id="heroSymbol">$</span>
+            <input
+              id="heroAmountInput"
+              class="hero-amount-input"
+              type="text"
+              inputmode="decimal"
+              value="504.39"
+              aria-label="Total estimated earnings"
+            />
+          </div>
+
+          <div class="hero-formula">
+            <label class="inline-pill" title="Type decimal hours or Hubstaff format like 12h 30m">
+              <input id="heroHoursInput" class="inline-num inline-hours" type="text" value="11.2086" aria-label="Total hours" />
+            </label>
+            <span>hours ×</span>
+            <label class="inline-pill" title="Edit your USD hourly rate">
+              <span style="color:var(--green-text); font-weight:700;">$</span>
+              <input id="heroRateInput" class="inline-num inline-rate" type="number" step="0.25" min="1" value="45" aria-label="Hourly rate USD" />
+            </label>
+            <span>/hour</span>
+          </div>
+
           <div class="hero-alt" id="heroAlt">≈ ₹46,655.78 Indian Rupee</div>
         </div>
 
@@ -736,7 +885,15 @@
 
       <div class="goal-strip">
         <div class="goal-row">
-          <span class="goal-tag" id="paceTag">⚡ Daily Target · 3h 30m</span>
+          <span class="goal-tag-wrap">
+            <span id="paceIcon">⚡</span>
+            <span>Daily Target</span>
+            <label class="inline-pill" title="Edit daily target hours (e.g. 3.5 = 3h 30m)">
+              <input id="heroTargetInput" class="inline-num inline-target" type="number" step="0.25" min="0.25" max="24" value="3.5" aria-label="Daily target hours" />
+              <span style="color:var(--cyan); font-size:10.5px;">h</span>
+            </label>
+            <span id="targetLabel" style="color:var(--muted); font-weight:500;">(3h 30m · $157.50)</span>
+          </span>
           <span class="goal-stat" id="goalStat">Avg 1h 52m / day · 53% of target</span>
         </div>
         <div class="bar-track">
@@ -749,7 +906,11 @@
           </div>
           <div class="mini-stat">
             <div class="lbl">Total Time</div>
-            <div class="val" id="statTotalTime">11h 12m</div>
+            <div class="val cyan" id="statTotalTime">11h 12m</div>
+          </div>
+          <div class="mini-stat">
+            <div class="lbl">Daily Target ($)</div>
+            <div class="val green" id="statTargetEarn">$157.50</div>
           </div>
           <div class="mini-stat">
             <div class="lbl">Daily Avg</div>
@@ -769,11 +930,11 @@
       <div class="entry-row">
         <div class="field">
           <label for="entryDate">Date</label>
-          <input id="entryDate" type="date" />
+          <input class="field-input" id="entryDate" type="date" />
         </div>
         <div class="field">
           <label for="entryTime">Tracked Time (any format)</label>
-          <input id="entryTime" type="text" placeholder="e.g. 3h 33m, 01:45:00, 11.2086" autocomplete="off" />
+          <input class="field-input" id="entryTime" type="text" placeholder="e.g. 3h 33m, 01:45:00, 11.2086" autocomplete="off" />
         </div>
         <button class="btn-primary" id="addBtn" type="button">+ Add Day</button>
       </div>
@@ -791,7 +952,7 @@
 
       <!-- Optional multiline bulk paste -->
       <div class="bulk-box" id="bulkBox">
-        <textarea id="bulkInput" placeholder="December 16 - 3h 33m&#10;December 17 - 2h 07m&#10;December 19 - 29m&#10;2026-12-20 - 01:30:00"></textarea>
+        <textarea class="field-input" id="bulkInput" placeholder="December 16 - 3h 33m&#10;December 17 - 2h 07m&#10;December 19 - 29m&#10;2026-12-20 - 01:30:00"></textarea>
         <div class="actions-row">
           <span style="font-size:11.5px; color:var(--muted);">One entry per line · updates matching dates</span>
           <button class="btn-primary" id="bulkImportBtn" type="button">Import Lines</button>
@@ -831,6 +992,7 @@
         hourlyRate: 45,
         fxRate: 92.5,
         targetHours: 3.5,
+        overrideSeconds: null,
         entries: [
           { date: '2026-12-16', seconds: 3 * 3600 + 33 * 60 },
           { date: '2026-12-17', seconds: 2 * 3600 + 7 * 60 },
@@ -851,6 +1013,7 @@
             hourlyRate: Number(parsed.hourlyRate) > 0 ? Number(parsed.hourlyRate) : 45,
             fxRate: Number(parsed.fxRate) > 0 ? Number(parsed.fxRate) : 92.5,
             targetHours: Number(parsed.targetHours) > 0 ? Number(parsed.targetHours) : 3.5,
+            overrideSeconds: typeof parsed.overrideSeconds === 'number' && parsed.overrideSeconds >= 0 ? parsed.overrideSeconds : null,
             entries: Array.isArray(parsed.entries) ? parsed.entries : []
           };
         } catch {
@@ -859,7 +1022,6 @@
       }
 
       let state = loadState();
-
       function save() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
       }
@@ -908,20 +1070,31 @@
         return (seconds / 3600) * state.hourlyRate;
       }
 
+      function sizeHeroInput() {
+        const inp = $('heroAmountInput');
+        const len = Math.max(4, inp.value.length);
+        inp.style.width = `${len + 0.6}ch`;
+      }
+
+      function getEffectiveSeconds() {
+        if (typeof state.overrideSeconds === 'number') return state.overrideSeconds;
+        return state.entries.reduce((sum, e) => sum + e.seconds, 0);
+      }
+
       // Supports: 3h 33m, 2 hrs, 1.5h, 01:45:00, 1:45, 29m, 11.2086
       function parseDuration(raw) {
         const s = String(raw || '').trim().toLowerCase();
         if (!s) return null;
         if (s.startsWith('-')) return { error: 'Time cannot be negative.' };
 
-        const colon = s.match(/^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$/);
+        const colon = s.match(/^(\d{1,4}):(\d{1,2})(?::(\d{1,2}))?$/);
         if (colon) {
           const h = parseInt(colon[1], 10);
           const m = parseInt(colon[2], 10);
           const sec = colon[3] ? parseInt(colon[3], 10) : 0;
           if (m >= 60 || sec >= 60) return { error: 'Minutes/seconds must be < 60.' };
           const total = h * 3600 + m * 60 + sec;
-          return total > 0 ? { seconds: total } : { error: 'Enter a time greater than 0.' };
+          return total >= 0 ? { seconds: total } : { error: 'Invalid time.' };
         }
 
         const unitRegex = /(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)/gi;
@@ -937,14 +1110,14 @@
             else total += val;
           }
           total = Math.round(total);
-          return total > 0 ? { seconds: total } : { error: 'Enter a time greater than 0.' };
+          return total >= 0 ? { seconds: total } : { error: 'Invalid time.' };
         }
 
-        const bare = s.match(/^(\d+(?:\.\d+)?)$/);
+        const bare = s.replace(/,/g, '').match(/^(\d+(?:\.\d+)?)$/);
         if (bare) {
           const hrs = parseFloat(bare[1]);
           const total = Math.round(hrs * 3600);
-          return total > 0 ? { seconds: total } : { error: 'Enter a time greater than 0.' };
+          return total >= 0 ? { seconds: total } : { error: 'Invalid time.' };
         }
 
         return { error: 'Try formats like 3h 33m, 01:45:00, 3.25 hours, or 11.2086.' };
@@ -967,22 +1140,46 @@
         return null;
       }
 
-      function render() {
-        const sorted = [...state.entries].sort((a, b) => b.date.localeCompare(a.date));
-        const totalSec = state.entries.reduce((sum, e) => sum + e.seconds, 0);
+      function parseMoneyInput(str) {
+        const clean = String(str || '').replace(/[$₹,\s]/g, '');
+        if (clean === '') return null;
+        const num = parseFloat(clean);
+        return isNaN(num) || num < 0 ? null : num;
+      }
+
+      /** Re-renders all readouts without hijacking whichever input the user is actively typing in */
+      function render(skipField = null) {
+        const active = document.activeElement;
+        const skipAmount = skipField === 'amount' || active === $('heroAmountInput');
+        const skipHours = skipField === 'hours' || active === $('heroHoursInput');
+        const skipRate = skipField === 'rate' || active === $('heroRateInput');
+        const skipTarget = skipField === 'target' || active === $('heroTargetInput');
+
+        const isUsd = state.currency === 'USD';
+        const isOverride = typeof state.overrideSeconds === 'number';
+        const totalSec = getEffectiveSeconds();
         const totalHrs = totalSec / 3600;
         const totalUsd = calcUsd(totalSec);
         const totalInr = totalUsd * state.fxRate;
 
-        const isUsd = state.currency === 'USD';
-        $('heroAmount').innerHTML = isUsd
-          ? `<span class="symbol">$</span>${formatUsd(totalUsd)}`
-          : `<span class="symbol">₹</span>${formatInr(totalInr)}`;
+        $('heroSymbol').textContent = isUsd ? '$' : '₹';
+        if (!skipAmount) {
+          $('heroAmountInput').value = isUsd ? formatUsd(totalUsd) : formatInr(totalInr);
+        }
+        sizeHeroInput();
 
-        const rateStr = isUsd
-          ? `$${state.hourlyRate}/hour`
-          : `₹${formatInr(state.hourlyRate * state.fxRate)}/hour`;
-        $('heroFormula').textContent = `${totalHrs.toFixed(4)} hours × ${rateStr}`;
+        if (!skipHours) {
+          $('heroHoursInput').value = totalHrs.toFixed(4);
+        }
+        if (!skipRate) {
+          $('heroRateInput').value = state.hourlyRate;
+        }
+        if (!skipTarget) {
+          $('heroTargetInput').value = state.targetHours;
+        }
+
+        $('resetOverrideBtn').classList.toggle('show', isOverride);
+
         $('heroAlt').textContent = isUsd
           ? `≈ ₹${formatInr(totalInr)} Indian Rupee`
           : `≈ $${formatUsd(totalUsd)} US Dollar`;
@@ -991,28 +1188,50 @@
         $('btnInr').classList.toggle('active', !isUsd);
         $('rateBadge').textContent = `$${state.hourlyRate}/hr · 1 USD = ₹${state.fxRate.toFixed(2)}`;
 
-        // Daily target progress
+        // Daily target calculations (update dynamically with EVERY edit!)
         const days = state.entries.length;
-        const avgSec = days > 0 ? totalSec / days : 0;
-        const targetSec = state.targetHours * 3600;
-        const pct = targetSec > 0 ? Math.min(100, (avgSec / targetSec) * 100) : 0;
-        const actualPct = targetSec > 0 ? Math.round((avgSec / targetSec) * 100) : 0;
-        $('paceTag').textContent = actualPct >= 100
-          ? `🔥 Target Locked · ${formatDuration(targetSec)}`
-          : `⚡ Daily Target · ${formatDuration(targetSec)}`;
-        $('goalStat').textContent = days > 0
-          ? `Avg ${formatDuration(avgSec)} / day · ${actualPct}% of target`
-          : 'Log your first day to start tracking';
-        $('goalBar').style.width = `${pct}%`;
+        const effectiveDays = days > 0 ? days : 1;
+        const avgSec = totalSec / effectiveDays;
+        const targetSec = Math.max(60, Math.round(state.targetHours * 3600));
+        const targetUsd = calcUsd(targetSec);
+        const targetInr = targetUsd * state.fxRate;
+
+        const targetDisp = isUsd ? `$${formatUsd(targetUsd)}` : `₹${formatInr(targetInr)}`;
+        $('targetLabel').textContent = `(${formatDuration(targetSec)} · ${targetDisp})`;
+        $('statTargetEarn').textContent = targetDisp;
+
+        // If user overrides total to a single value with 0 days or compares vs target
+        const compareSec = isOverride && days <= 1 ? totalSec : avgSec;
+        const actualPct = targetSec > 0 ? Math.round((compareSec / targetSec) * 100) : 0;
+        const barPct = Math.min(100, Math.max(0, actualPct));
+
+        $('paceIcon').textContent = actualPct >= 100 ? '🔥' : '⚡';
+        $('goalBar').style.width = `${barPct}%`;
+        $('goalBar').classList.toggle('hit', actualPct >= 100);
+
+        if (totalSec === 0) {
+          $('goalStat').textContent = 'Enter time or edit earnings above';
+        } else if (isOverride) {
+          const daysEquiv = totalHrs / state.targetHours;
+          $('goalStat').textContent = `${actualPct}% of ${days > 0 ? `${days}d avg ` : ''}target (${daysEquiv.toFixed(2)} target-days)`;
+        } else {
+          $('goalStat').textContent = `Avg ${formatDuration(avgSec)} / day · ${actualPct}% of target`;
+        }
 
         $('statDays').textContent = String(days);
         $('statTotalTime').textContent = formatDuration(totalSec);
-        const avgUsd = days > 0 ? totalUsd / days : 0;
+        const avgUsd = totalUsd / effectiveDays;
         $('statAvgEarn').textContent = isUsd
           ? `$${formatUsd(avgUsd)}`
           : `₹${formatInr(avgUsd * state.fxRate)}`;
 
-        // Logs list
+        // Sync settings inputs (skip active)
+        if (active !== $('hourlyRateInput')) $('hourlyRateInput').value = state.hourlyRate;
+        if (active !== $('fxRateInput')) $('fxRateInput').value = state.fxRate;
+        if (active !== $('targetHoursInput')) $('targetHoursInput').value = state.targetHours;
+
+        // Daily log list
+        const sorted = [...state.entries].sort((a, b) => b.date.localeCompare(a.date));
         $('logCount').textContent = `${days} ${days === 1 ? 'entry' : 'entries'}`;
         const list = $('logList');
         if (sorted.length === 0) {
@@ -1022,12 +1241,13 @@
             const hrs = e.seconds / 3600;
             const usd = calcUsd(e.seconds);
             const inr = usd * state.fxRate;
+            const pct = Math.round((e.seconds / targetSec) * 100);
             const hit = e.seconds >= targetSec;
             return `
               <div class="log-item">
                 <div>
                   <div class="log-date">${formatDatePretty(e.date)}</div>
-                  <div class="log-meta">${hit ? '✓ Target hit' : `${Math.round((e.seconds / targetSec) * 100)}% of daily target`}</div>
+                  <div class="log-meta ${hit ? 'hit' : ''}">${hit ? `✓ Target hit (${pct}%)` : `${pct}% of ${formatDuration(targetSec)} target`}</div>
                 </div>
                 <div class="log-time">
                   ${formatDuration(e.seconds)}
@@ -1046,10 +1266,6 @@
           }).join('');
         }
 
-        // Sync settings inputs
-        $('hourlyRateInput').value = state.hourlyRate;
-        $('fxRateInput').value = state.fxRate;
-        $('targetHoursInput').value = state.targetHours;
         updatePreview();
       }
 
@@ -1060,13 +1276,14 @@
         if (!val.trim()) {
           box.style.display = 'none';
           addBtn.disabled = true;
+          addBtn.textContent = '+ Add Day';
           return;
         }
         const parsed = parseDuration(val);
-        if (!parsed || parsed.error) {
+        if (!parsed || parsed.error || parsed.seconds <= 0) {
           box.style.display = 'flex';
           box.className = 'preview error';
-          box.textContent = parsed ? parsed.error : 'Invalid time';
+          box.textContent = parsed && parsed.error ? parsed.error : 'Enter a time greater than 0.';
           addBtn.disabled = true;
           return;
         }
@@ -1074,10 +1291,11 @@
         const usd = calcUsd(parsed.seconds);
         const inr = usd * state.fxRate;
         const existing = state.entries.find((e) => e.date === $('entryDate').value);
+        const pct = Math.round((hrs / state.targetHours) * 100);
         box.style.display = 'flex';
         box.className = 'preview';
         box.innerHTML = `
-          <span>${formatDuration(parsed.seconds)} (${hrs.toFixed(4)} hrs)${existing ? ' · replaces saved day' : ''}</span>
+          <span>${formatDuration(parsed.seconds)} (${hrs.toFixed(4)} hrs · ${pct}% goal)${existing ? ' · replaces day' : ''}</span>
           <span><strong>$${formatUsd(usd)}</strong> &nbsp;/&nbsp; <strong>₹${formatInr(inr)}</strong></span>
         `;
         addBtn.textContent = existing ? '↻ Update Day' : '+ Add Day';
@@ -1088,37 +1306,76 @@
         const idx = state.entries.findIndex((e) => e.date === date);
         if (idx >= 0) state.entries[idx].seconds = seconds;
         else state.entries.push({ date, seconds });
+        state.overrideSeconds = null; // Sync hero back to actual log sum
       }
 
-      // Events
-      $('entryDate').value = todayIso();
-      $('entryDate').addEventListener('change', updatePreview);
-      $('entryTime').addEventListener('input', updatePreview);
-      $('entryTime').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !$('addBtn').disabled) $('addBtn').click();
+      // ─────────────────────────────────────────────
+      // Inline Editable Hero Events (live reactive!)
+      // ─────────────────────────────────────────────
+      $('heroAmountInput').addEventListener('input', (e) => {
+        sizeHeroInput();
+        const amount = parseMoneyInput(e.target.value);
+        if (amount === null) return;
+        const amountUsd = state.currency === 'USD' ? amount : amount / state.fxRate;
+        const seconds = Math.round((amountUsd / state.hourlyRate) * 3600);
+        state.overrideSeconds = seconds;
+        save();
+        render('amount');
+      });
+      $('heroAmountInput').addEventListener('focus', (e) => {
+        // Strip commas for easy editing
+        e.target.value = e.target.value.replace(/,/g, '');
+        sizeHeroInput();
+      });
+      $('heroAmountInput').addEventListener('blur', () => render());
+      $('heroAmountInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') e.target.blur();
       });
 
-      $('addBtn').addEventListener('click', () => {
-        const date = $('entryDate').value || todayIso();
-        const parsed = parseDuration($('entryTime').value);
+      $('heroHoursInput').addEventListener('input', (e) => {
+        const parsed = parseDuration(e.target.value);
         if (!parsed || parsed.error) return;
-        upsertEntry(date, parsed.seconds);
-        $('entryTime').value = '';
+        state.overrideSeconds = parsed.seconds;
+        save();
+        render('hours');
+      });
+      $('heroHoursInput').addEventListener('blur', () => render());
+      $('heroHoursInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') e.target.blur();
+      });
+
+      $('heroRateInput').addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (v > 0 && v <= 10000) {
+          state.hourlyRate = v;
+          save();
+          render('rate');
+        }
+      });
+      $('heroRateInput').addEventListener('blur', () => render());
+
+      $('heroTargetInput').addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (v > 0 && v <= 24) {
+          state.targetHours = v;
+          save();
+          render('target');
+        }
+      });
+      $('heroTargetInput').addEventListener('blur', () => render());
+
+      $('resetOverrideBtn').addEventListener('click', () => {
+        state.overrideSeconds = null;
         save();
         render();
-        toast(`Saved ${formatDuration(parsed.seconds)} for ${date}`);
+        toast('Synced back to logged days total');
       });
 
-      document.querySelectorAll('.chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          $('entryTime').value = chip.dataset.val;
-          updatePreview();
-        });
-      });
-
+      // Currency Switcher
       $('btnUsd').addEventListener('click', () => { state.currency = 'USD'; save(); render(); });
       $('btnInr').addEventListener('click', () => { state.currency = 'INR'; save(); render(); });
 
+      // Settings panel
       $('settingsToggle').addEventListener('click', () => {
         $('settingsPanel').classList.toggle('open');
       });
@@ -1133,7 +1390,7 @@
       });
       $('targetHoursInput').addEventListener('input', (e) => {
         const v = parseFloat(e.target.value);
-        if (v > 0) { state.targetHours = v; save(); render(); }
+        if (v > 0 && v <= 24) { state.targetHours = v; save(); render(); }
       });
 
       $('liveFxBtn').addEventListener('click', async () => {
@@ -1155,6 +1412,32 @@
         }
       });
 
+      // Entry form events
+      $('entryDate').value = todayIso();
+      $('entryDate').addEventListener('change', updatePreview);
+      $('entryTime').addEventListener('input', updatePreview);
+      $('entryTime').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !$('addBtn').disabled) $('addBtn').click();
+      });
+
+      $('addBtn').addEventListener('click', () => {
+        const date = $('entryDate').value || todayIso();
+        const parsed = parseDuration($('entryTime').value);
+        if (!parsed || parsed.error || parsed.seconds <= 0) return;
+        upsertEntry(date, parsed.seconds);
+        $('entryTime').value = '';
+        save();
+        render();
+        toast(`Saved ${formatDuration(parsed.seconds)} for ${date}`);
+      });
+
+      document.querySelectorAll('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          $('entryTime').value = chip.dataset.val;
+          updatePreview();
+        });
+      });
+
       $('bulkToggle').addEventListener('click', () => {
         $('bulkBox').classList.toggle('open');
       });
@@ -1167,7 +1450,7 @@
           if (!m) continue;
           const d = parseDate(m[1]);
           const p = parseDuration(m[2]);
-          if (d && p && p.seconds) {
+          if (d && p && p.seconds > 0) {
             upsertEntry(d, p.seconds);
             imported++;
           }
@@ -1188,6 +1471,7 @@
         if (del) {
           const date = del.dataset.del;
           state.entries = state.entries.filter((x) => x.date !== date);
+          state.overrideSeconds = null;
           save();
           render();
           toast(`Deleted ${date}`);
@@ -1235,6 +1519,7 @@
       $('clearAllBtn').addEventListener('click', () => {
         if (confirm('Clear all saved days?')) {
           state.entries = [];
+          state.overrideSeconds = null;
           save();
           render();
           toast('All entries cleared');
