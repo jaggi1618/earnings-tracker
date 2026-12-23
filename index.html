@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earnings Tracker — USD / INR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(14, 21, 37, 0.88);
+      --surface-solid: #0d1526;
+      --surface-2: rgba(20, 30, 52, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.32);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --green-text: #34d399;
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --radius: 18px;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 20% -10%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 85% 0%, rgba(34, 211, 238, 0.1), transparent 60%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.88); }
+    }
+
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Card base */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* Hero earnings card */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 24px 22px;
+      border-color: rgba(16, 185, 129, 0.28);
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.11) 0%, rgba(13, 21, 38, 0.94) 55%, rgba(10, 16, 30, 0.96) 100%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -80px;
+      top: -90px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-amount {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: clamp(2.25rem, 7vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #fff;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-amount .symbol {
+      color: var(--green-text);
+      margin-right: 2px;
+    }
+
+    .hero-sub {
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-alt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Currency Switcher */
+    .currency-toggle {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 170px;
+    }
+
+    .curr-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.65);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .curr-btn:hover {
+      border-color: rgba(148, 163, 184, 0.35);
+      color: var(--text);
+    }
+
+    .curr-btn.active {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: var(--green-soft);
+      color: #fff;
+      box-shadow: 0 0 18px -6px rgba(16, 185, 129, 0.5);
+    }
+
+    .curr-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .curr-sym {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--green-text);
+    }
+
+    /* Goal bar */
+    .goal-strip {
+      position: relative;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .goal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .goal-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .goal-stat {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), var(--cyan));
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Mini KPI row */
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mini-stat {
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .mini-stat .lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+
+    .mini-stat .val {
+      margin-top: 3px;
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Settings drawer */
+    .settings-panel {
+      display: none;
+      gap: 14px;
+      flex-direction: column;
+    }
+
+    .settings-panel.open {
+      display: flex;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 11px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85);
+      cursor: pointer;
+    }
+
+    /* Entry form */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .link-btn:hover { text-decoration: underline; }
+
+    .entry-row {
+      display: grid;
+      grid-template-columns: 150px 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #22d3ee);
+      color: #041018;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 18px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .preview {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: rgba(16, 185, 129, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .preview.error {
+      border-color: rgba(244, 63, 94, 0.4);
+      background: rgba(244, 63, 94, 0.1);
+      color: #fda4af;
+    }
+
+    .preview strong { color: var(--green-text); }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Bulk paste area */
+    .bulk-box {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bulk-box.open { display: flex; }
+
+    .bulk-box textarea {
+      min-height: 110px;
+      resize: vertical;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    /* Logs table */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      divide: 1px solid var(--border);
+    }
+
+    .log-item {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 2px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .log-item:last-child { border-bottom: none; }
+
+    .log-date {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .log-meta {
+      margin-top: 2px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--subtle);
+    }
+
+    .log-time {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--cyan);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-time small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--subtle);
+    }
+
+    .log-earn {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green-text);
+      min-width: 92px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-earn small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .log-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .row-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--subtle);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+
+    .row-btn:hover {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text);
+    }
+
+    .row-btn.del:hover {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--subtle);
+      font-size: 13px;
+      padding: 26px 10px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover { border-color: var(--border-strong); color: var(--text); }
+    .btn-ghost.danger:hover { border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
+
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--subtle);
+      line-height: 1.5;
+      padding-top: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0d1526;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #ecfdf5;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .hero-top { flex-direction: column; }
+      .currency-toggle { flex-direction: row; width: 100%; }
+      .entry-row { grid-template-columns: 1fr; }
+      .settings-grid { grid-template-columns: 1fr; }
+      .mini-stats { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .log-item { grid-template-columns: 1fr auto; gap: 6px 10px; }
+      .log-time { text-align: left; }
+      .log-actions { grid-column: 2; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>Earnings Tracker</h1>
+          <span id="rateBadge">$45/hr · 1 USD = ₹92.50</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="icon-btn" id="exportBtn" type="button">Export CSV</button>
+        <button class="icon-btn" id="settingsToggle" type="button">⚙ Settings</button>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="card settings-panel" id="settingsPanel">
+      <div class="settings-grid">
+        <div class="field">
+          <label for="hourlyRateInput">Hourly Rate (USD)</label>
+          <input id="hourlyRateInput" type="number" step="0.25" min="1" value="45" />
+        </div>
+        <div class="field">
+          <label for="fxRateInput">USD → INR Rate</label>
+          <input id="fxRateInput" type="number" step="0.05" min="1" value="92.5" />
+        </div>
+        <div class="field">
+          <label for="targetHoursInput">Daily Target (Hours)</label>
+          <input id="targetHoursInput" type="number" step="0.25" min="0.25" max="24" value="3.5" />
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn-ghost" id="liveFxBtn" type="button">↻ Fetch live USD→INR rate</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-ghost" id="resetSampleBtn" type="button">Load sample</button>
+          <button class="btn-ghost danger" id="clearAllBtn" type="button">Clear all</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Hero Earnings Card -->
+    <section class="card hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-label">Total estimated earnings</div>
+          <div class="hero-amount" id="heroAmount"><span class="symbol">$</span>504.39</div>
+          <div class="hero-sub" id="heroFormula">11.2086 hours × $45/hour</div>
+          <div class="hero-alt" id="heroAlt">≈ ₹46,655.78 Indian Rupee</div>
+        </div>
+
+        <div class="currency-toggle" role="group" aria-label="Display currency">
+          <button class="curr-btn active" id="btnUsd" type="button">
+            <span class="curr-left"><span>🇺🇸</span> <span>US Dollar</span></span>
+            <span class="curr-sym">$</span>
+          </button>
+          <button class="curr-btn" id="btnInr" type="button">
+            <span class="curr-left"><span>🇮🇳</span> <span>Indian Rupee</span></span>
+            <span class="curr-sym">₹</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="goal-strip">
+        <div class="goal-row">
+          <span class="goal-tag" id="paceTag">⚡ Daily Target · 3h 30m</span>
+          <span class="goal-stat" id="goalStat">Avg 1h 52m / day · 53% of target</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="goalBar"></div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <div class="lbl">Days Logged</div>
+            <div class="val" id="statDays">6</div>
+          </div>
+          <div class="mini-stat">
+            <div class="lbl">Total Time</div>
+            <div class="val" id="statTotalTime">11h 12m</div>
+          </div>
+          <div class="mini-stat">
+            <div class="lbl">Daily Avg</div>
+            <div class="val" id="statAvgEarn">$84.07</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add / Convert Time Card -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Log or Convert Hubstaff Time</h2>
+        <button class="link-btn" id="bulkToggle" type="button">+ Paste multiple days</button>
+      </div>
+
+      <div class="entry-row">
+        <div class="field">
+          <label for="entryDate">Date</label>
+          <input id="entryDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="entryTime">Tracked Time (any format)</label>
+          <input id="entryTime" type="text" placeholder="e.g. 3h 33m, 01:45:00, 11.2086" autocomplete="off" />
+        </div>
+        <button class="btn-primary" id="addBtn" type="button">+ Add Day</button>
+      </div>
+
+      <div id="previewBox" class="preview" style="display:none;"></div>
+
+      <div class="presets">
+        <button class="chip" type="button" data-val="3h 30m">3h 30m</button>
+        <button class="chip" type="button" data-val="2h 07m">2h 07m</button>
+        <button class="chip" type="button" data-val="01:45:00">01:45:00</button>
+        <button class="chip" type="button" data-val="3.25 hours">3.25 hours</button>
+        <button class="chip" type="button" data-val="29m">29m</button>
+        <button class="chip" type="button" data-val="11.2086">11.2086</button>
+      </div>
+
+      <!-- Optional multiline bulk paste -->
+      <div class="bulk-box" id="bulkBox">
+        <textarea id="bulkInput" placeholder="December 16 - 3h 33m&#10;December 17 - 2h 07m&#10;December 19 - 29m&#10;2026-12-20 - 01:30:00"></textarea>
+        <div class="actions-row">
+          <span style="font-size:11.5px; color:var(--muted);">One entry per line · updates matching dates</span>
+          <button class="btn-primary" id="bulkImportBtn" type="button">Import Lines</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Log Card -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Daily Tracked Hours</h2>
+        <span id="logCount" style="font-family:var(--mono); font-size:11.5px; color:var(--muted);">6 entries</span>
+      </div>
+      <div id="logList" class="log-list"></div>
+    </section>
+
+    <div class="footer">
+      Independent estimator: <strong>Tracked Hours × Deel Hourly Rate</strong>. Not official payroll.<br />
+      Data is saved locally in your browser via <code>localStorage</code>.
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'simple_earnings_tracker_v1';
+
+      const MONTHS = {
+        jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
+        may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8,
+        sep: 9, sept: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12
+      };
+
+      const defaultState = () => ({
+        currency: 'USD',
+        hourlyRate: 45,
+        fxRate: 92.5,
+        targetHours: 3.5,
+        entries: [
+          { date: '2026-12-16', seconds: 3 * 3600 + 33 * 60 },
+          { date: '2026-12-17', seconds: 2 * 3600 + 7 * 60 },
+          { date: '2026-12-19', seconds: 29 * 60 },
+          { date: '2026-12-20', seconds: 30 * 60 },
+          { date: '2026-12-22', seconds: 2 * 3600 + 56 * 60 },
+          { date: '2026-12-23', seconds: 1 * 3600 + 37 * 60 + 31 } // Totals exactly 11.2086 hrs ($504.39)
+        ]
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            currency: parsed.currency === 'INR' ? 'INR' : 'USD',
+            hourlyRate: Number(parsed.hourlyRate) > 0 ? Number(parsed.hourlyRate) : 45,
+            fxRate: Number(parsed.fxRate) > 0 ? Number(parsed.fxRate) : 92.5,
+            targetHours: Number(parsed.targetHours) > 0 ? Number(parsed.targetHours) : 3.5,
+            entries: Array.isArray(parsed.entries) ? parsed.entries : []
+          };
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      const $ = (id) => document.getElementById(id);
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function todayIso() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function formatUsd(val) {
+        return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(val);
+      }
+
+      function formatInr(val) {
+        return new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(val);
+      }
+
+      function formatDuration(sec) {
+        const s = Math.max(0, Math.round(sec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        if (h > 0 && m > 0) return `${h}h ${String(m).padStart(2, '0')}m`;
+        if (h > 0) return `${h}h 00m`;
+        if (m > 0) return `${m}m`;
+        return r > 0 ? `${r}s` : '0m';
+      }
+
+      function formatDatePretty(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      }
+
+      function calcUsd(seconds) {
+        return (seconds / 3600) * state.hourlyRate;
+      }
+
+      // Supports: 3h 33m, 2 hrs, 1.5h, 01:45:00, 1:45, 29m, 11.2086
+      function parseDuration(raw) {
+        const s = String(raw || '').trim().toLowerCase();
+        if (!s) return null;
+        if (s.startsWith('-')) return { error: 'Time cannot be negative.' };
+
+        const colon = s.match(/^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$/);
+        if (colon) {
+          const h = parseInt(colon[1], 10);
+          const m = parseInt(colon[2], 10);
+          const sec = colon[3] ? parseInt(colon[3], 10) : 0;
+          if (m >= 60 || sec >= 60) return { error: 'Minutes/seconds must be < 60.' };
+          const total = h * 3600 + m * 60 + sec;
+          return total > 0 ? { seconds: total } : { error: 'Enter a time greater than 0.' };
+        }
+
+        const unitRegex = /(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)/gi;
+        const matches = [...s.matchAll(unitRegex)];
+        const rest = s.replace(unitRegex, '').replace(/[\s,]+/g, '');
+        if (matches.length > 0 && rest === '') {
+          let total = 0;
+          for (const mt of matches) {
+            const val = parseFloat(mt[1]);
+            const u = mt[2][0];
+            if (u === 'h') total += val * 3600;
+            else if (u === 'm') total += val * 60;
+            else total += val;
+          }
+          total = Math.round(total);
+          return total > 0 ? { seconds: total } : { error: 'Enter a time greater than 0.' };
+        }
+
+        const bare = s.match(/^(\d+(?:\.\d+)?)$/);
+        if (bare) {
+          const hrs = parseFloat(bare[1]);
+          const total = Math.round(hrs * 3600);
+          return total > 0 ? { seconds: total } : { error: 'Enter a time greater than 0.' };
+        }
+
+        return { error: 'Try formats like 3h 33m, 01:45:00, 3.25 hours, or 11.2086.' };
+      }
+
+      function parseDate(raw) {
+        const s = String(raw || '').trim();
+        const year = new Date().getFullYear();
+        const iso = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+        if (iso) {
+          return `${iso[1]}-${String(iso[2]).padStart(2, '0')}-${String(iso[3]).padStart(2, '0')}`;
+        }
+        const mdy = s.match(/^([a-zA-Z]+)\.?\s+(\d{1,2})(?:,?\s*(\d{4}))?$/);
+        if (mdy && MONTHS[mdy[1].toLowerCase()]) {
+          const m = MONTHS[mdy[1].toLowerCase()];
+          const d = parseInt(mdy[2], 10);
+          const y = mdy[3] ? parseInt(mdy[3], 10) : year;
+          return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        }
+        return null;
+      }
+
+      function render() {
+        const sorted = [...state.entries].sort((a, b) => b.date.localeCompare(a.date));
+        const totalSec = state.entries.reduce((sum, e) => sum + e.seconds, 0);
+        const totalHrs = totalSec / 3600;
+        const totalUsd = calcUsd(totalSec);
+        const totalInr = totalUsd * state.fxRate;
+
+        const isUsd = state.currency === 'USD';
+        $('heroAmount').innerHTML = isUsd
+          ? `<span class="symbol">$</span>${formatUsd(totalUsd)}`
+          : `<span class="symbol">₹</span>${formatInr(totalInr)}`;
+
+        const rateStr = isUsd
+          ? `$${state.hourlyRate}/hour`
+          : `₹${formatInr(state.hourlyRate * state.fxRate)}/hour`;
+        $('heroFormula').textContent = `${totalHrs.toFixed(4)} hours × ${rateStr}`;
+        $('heroAlt').textContent = isUsd
+          ? `≈ ₹${formatInr(totalInr)} Indian Rupee`
+          : `≈ $${formatUsd(totalUsd)} US Dollar`;
+
+        $('btnUsd').classList.toggle('active', isUsd);
+        $('btnInr').classList.toggle('active', !isUsd);
+        $('rateBadge').textContent = `$${state.hourlyRate}/hr · 1 USD = ₹${state.fxRate.toFixed(2)}`;
+
+        // Daily target progress
+        const days = state.entries.length;
+        const avgSec = days > 0 ? totalSec / days : 0;
+        const targetSec = state.targetHours * 3600;
+        const pct = targetSec > 0 ? Math.min(100, (avgSec / targetSec) * 100) : 0;
+        const actualPct = targetSec > 0 ? Math.round((avgSec / targetSec) * 100) : 0;
+        $('paceTag').textContent = actualPct >= 100
+          ? `🔥 Target Locked · ${formatDuration(targetSec)}`
+          : `⚡ Daily Target · ${formatDuration(targetSec)}`;
+        $('goalStat').textContent = days > 0
+          ? `Avg ${formatDuration(avgSec)} / day · ${actualPct}% of target`
+          : 'Log your first day to start tracking';
+        $('goalBar').style.width = `${pct}%`;
+
+        $('statDays').textContent = String(days);
+        $('statTotalTime').textContent = formatDuration(totalSec);
+        const avgUsd = days > 0 ? totalUsd / days : 0;
+        $('statAvgEarn').textContent = isUsd
+          ? `$${formatUsd(avgUsd)}`
+          : `₹${formatInr(avgUsd * state.fxRate)}`;
+
+        // Logs list
+        $('logCount').textContent = `${days} ${days === 1 ? 'entry' : 'entries'}`;
+        const list = $('logList');
+        if (sorted.length === 0) {
+          list.innerHTML = `<div class="empty">No hours logged yet. Paste your Hubstaff time above and click <strong>+ Add Day</strong>.</div>`;
+        } else {
+          list.innerHTML = sorted.map((e) => {
+            const hrs = e.seconds / 3600;
+            const usd = calcUsd(e.seconds);
+            const inr = usd * state.fxRate;
+            const hit = e.seconds >= targetSec;
+            return `
+              <div class="log-item">
+                <div>
+                  <div class="log-date">${formatDatePretty(e.date)}</div>
+                  <div class="log-meta">${hit ? '✓ Target hit' : `${Math.round((e.seconds / targetSec) * 100)}% of daily target`}</div>
+                </div>
+                <div class="log-time">
+                  ${formatDuration(e.seconds)}
+                  <small>${hrs.toFixed(4)} hrs</small>
+                </div>
+                <div class="log-earn">
+                  ${isUsd ? '$' + formatUsd(usd) : '₹' + formatInr(inr)}
+                  <small>${isUsd ? '₹' + formatInr(inr) : '$' + formatUsd(usd)}</small>
+                </div>
+                <div class="log-actions">
+                  <button class="row-btn" title="Edit" data-edit="${e.date}" type="button">✎</button>
+                  <button class="row-btn del" title="Delete" data-del="${e.date}" type="button">✕</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Sync settings inputs
+        $('hourlyRateInput').value = state.hourlyRate;
+        $('fxRateInput').value = state.fxRate;
+        $('targetHoursInput').value = state.targetHours;
+        updatePreview();
+      }
+
+      function updatePreview() {
+        const val = $('entryTime').value;
+        const box = $('previewBox');
+        const addBtn = $('addBtn');
+        if (!val.trim()) {
+          box.style.display = 'none';
+          addBtn.disabled = true;
+          return;
+        }
+        const parsed = parseDuration(val);
+        if (!parsed || parsed.error) {
+          box.style.display = 'flex';
+          box.className = 'preview error';
+          box.textContent = parsed ? parsed.error : 'Invalid time';
+          addBtn.disabled = true;
+          return;
+        }
+        const hrs = parsed.seconds / 3600;
+        const usd = calcUsd(parsed.seconds);
+        const inr = usd * state.fxRate;
+        const existing = state.entries.find((e) => e.date === $('entryDate').value);
+        box.style.display = 'flex';
+        box.className = 'preview';
+        box.innerHTML = `
+          <span>${formatDuration(parsed.seconds)} (${hrs.toFixed(4)} hrs)${existing ? ' · replaces saved day' : ''}</span>
+          <span><strong>$${formatUsd(usd)}</strong> &nbsp;/&nbsp; <strong>₹${formatInr(inr)}</strong></span>
+        `;
+        addBtn.textContent = existing ? '↻ Update Day' : '+ Add Day';
+        addBtn.disabled = false;
+      }
+
+      function upsertEntry(date, seconds) {
+        const idx = state.entries.findIndex((e) => e.date === date);
+        if (idx >= 0) state.entries[idx].seconds = seconds;
+        else state.entries.push({ date, seconds });
+      }
+
+      // Events
+      $('entryDate').value = todayIso();
+      $('entryDate').addEventListener('change', updatePreview);
+      $('entryTime').addEventListener('input', updatePreview);
+      $('entryTime').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !$('addBtn').disabled) $('addBtn').click();
+      });
+
+      $('addBtn').addEventListener('click', () => {
+        const date = $('entryDate').value || todayIso();
+        const parsed = parseDuration($('entryTime').value);
+        if (!parsed || parsed.error) return;
+        upsertEntry(date, parsed.seconds);
+        $('entryTime').value = '';
+        save();
+        render();
+        toast(`Saved ${formatDuration(parsed.seconds)} for ${date}`);
+      });
+
+      document.querySelectorAll('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          $('entryTime').value = chip.dataset.val;
+          updatePreview();
+        });
+      });
+
+      $('btnUsd').addEventListener('click', () => { state.currency = 'USD'; save(); render(); });
+      $('btnInr').addEventListener('click', () => { state.currency = 'INR'; save(); render(); });
+
+      $('settingsToggle').addEventListener('click', () => {
+        $('settingsPanel').classList.toggle('open');
+      });
+
+      $('hourlyRateInput').addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (v > 0) { state.hourlyRate = v; save(); render(); }
+      });
+      $('fxRateInput').addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (v > 0) { state.fxRate = v; save(); render(); }
+      });
+      $('targetHoursInput').addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (v > 0) { state.targetHours = v; save(); render(); }
+      });
+
+      $('liveFxBtn').addEventListener('click', async () => {
+        const btn = $('liveFxBtn');
+        btn.textContent = 'Fetching...';
+        try {
+          const res = await fetch('https://open.er-api.com/v6/latest/USD');
+          const data = await res.json();
+          if (data && data.rates && data.rates.INR) {
+            state.fxRate = Math.round(data.rates.INR * 100) / 100;
+            save();
+            render();
+            toast(`Live rate updated: 1 USD = ₹${state.fxRate}`);
+          }
+        } catch {
+          toast('Could not fetch live rate — edit manually');
+        } finally {
+          btn.textContent = '↻ Fetch live USD→INR rate';
+        }
+      });
+
+      $('bulkToggle').addEventListener('click', () => {
+        $('bulkBox').classList.toggle('open');
+      });
+
+      $('bulkImportBtn').addEventListener('click', () => {
+        const lines = $('bulkInput').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        let imported = 0;
+        for (const line of lines) {
+          const m = line.match(/^(.+?)(?:\s+[-–—]\s+|\s*[,|\t]\s*)(.+)$/);
+          if (!m) continue;
+          const d = parseDate(m[1]);
+          const p = parseDuration(m[2]);
+          if (d && p && p.seconds) {
+            upsertEntry(d, p.seconds);
+            imported++;
+          }
+        }
+        if (imported > 0) {
+          $('bulkInput').value = '';
+          $('bulkBox').classList.remove('open');
+          save();
+          render();
+          toast(`Imported ${imported} day${imported === 1 ? '' : 's'}`);
+        } else {
+          toast('No valid lines found (try: December 16 - 3h 33m)');
+        }
+      });
+
+      $('logList').addEventListener('click', (e) => {
+        const del = e.target.closest('[data-del]');
+        if (del) {
+          const date = del.dataset.del;
+          state.entries = state.entries.filter((x) => x.date !== date);
+          save();
+          render();
+          toast(`Deleted ${date}`);
+          return;
+        }
+        const edit = e.target.closest('[data-edit]');
+        if (edit) {
+          const date = edit.dataset.edit;
+          const item = state.entries.find((x) => x.date === date);
+          if (item) {
+            $('entryDate').value = item.date;
+            $('entryTime').value = formatDuration(item.seconds);
+            updatePreview();
+            $('entryTime').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+      });
+
+      $('exportBtn').addEventListener('click', () => {
+        const rows = [['Date', 'Duration', 'Decimal Hours', 'USD Rate', 'Est USD', 'Est INR']];
+        const sorted = [...state.entries].sort((a, b) => a.date.localeCompare(b.date));
+        for (const e of sorted) {
+          const hrs = e.seconds / 3600;
+          const usd = calcUsd(e.seconds);
+          rows.push([e.date, formatDuration(e.seconds), hrs.toFixed(4), state.hourlyRate.toFixed(2), usd.toFixed(2), (usd * state.fxRate).toFixed(2)]);
+        }
+        const csv = rows.map((r) => r.join(',')).join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'earnings-tracker.csv';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast('CSV exported');
+      });
+
+      $('resetSampleBtn').addEventListener('click', () => {
+        state = defaultState();
+        save();
+        render();
+        toast('Sample entries loaded ($504.39)');
+      });
+
+      $('clearAllBtn').addEventListener('click', () => {
+        if (confirm('Clear all saved days?')) {
+          state.entries = [];
+          save();
+          render();
+          toast('All entries cleared');
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
